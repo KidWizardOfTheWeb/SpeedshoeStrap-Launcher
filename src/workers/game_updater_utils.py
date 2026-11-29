@@ -6,6 +6,7 @@ import os
 import requests
 from pathlib import Path
 import shutil
+import hashlib
 
 from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR
 
@@ -125,16 +126,29 @@ def get_dolphin_directory():
     pass
 
 def run_dolphin_checksum(file_to_check, target_checksum):
+    # Run SHA1 checksum.
+    with open(file_to_check, "rb") as file:
+        result = hashlib.file_digest(file, "sha1")
+        if target_checksum in result.hexdigest():
+            print("Success! Checksum matches a vanilla copy of Sonic Riders (GameCube, USA).\n")
+            # Return true and a checksum copy.
+            return True, result
+        else:
+            print("Checksum did not match the value of a vanilla copy of Sonic Riders (GameCube, USA).\n")
+            # Return false and a checksum copy.
+            return False, result
+
+    # Dolphin can do this, but we don't need it.
     # Use path to dolphin, match checksum for game.
-    ans = subprocess.run([DOLPHINTOOL_EXE_PATH, "verify", "-i", file_to_check, "-a", "sha1"], capture_output=True, text=True)
-    if target_checksum in ans.stdout:
-        print("Success! Checksum matches a vanilla copy of Sonic Riders (GameCube, USA).\n")
-        # Return true and a checksum copy.
-        return True, ans.stdout.strip()
-    else:
-        print("Checksum did not match the value of a vanilla copy of Sonic Riders (GameCube, USA).\n")
-        # Return false and a checksum copy.
-        return False, ans.stdout.strip()
+    # ans = subprocess.run([DOLPHINTOOL_EXE_PATH, "verify", "-i", file_to_check, "-a", "sha1"], capture_output=True, text=True)
+    # if target_checksum in ans.stdout:
+    #     print("Success! Checksum matches a vanilla copy of Sonic Riders (GameCube, USA).\n")
+    #     # Return true and a checksum copy.
+    #     return True, ans.stdout.strip()
+    # else:
+    #     print("Checksum did not match the value of a vanilla copy of Sonic Riders (GameCube, USA).\n")
+    #     # Return false and a checksum copy.
+    #     return False, ans.stdout.strip()
 
     # If checksum is not valid, this could still possibly be a valid file. Continue to check if conversions work.
     pass
