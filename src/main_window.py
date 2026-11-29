@@ -12,19 +12,23 @@ from packages_page import Packages
 from home_page import HomePage
 from gamedata_page import GameData
 from settings_page import SettingsPage
+from setup_page import SetupPage
 
 # Add buttons here.
-# NOTE: You must add the subtitle yourself.
+# (subtitle, id)
 CONTENT_SWITCH_BUTTONS = [
     ("Home", "home"),
-    ("Packages", "packages"),
-    ("Game Data", "game-data"),
-    ("Riders Network", "riders-network"),
-    ("Settings", "settings")
+    # ("Packages", "packages"),
+    # ("Game Data", "game-data"),
+    # ("Riders Network", "riders-network"),
+    # ("Settings", "settings"),
+    ("Setup", "setup"),
+    ("Install", "install"),
+
 ]
 
 class SSMainApp(App):
-    CSS_PATH = "tcss/content_switcher.tcss"
+    CSS_PATH = "frontend/tcss/content_switcher.tcss"
 
     def compose(self) -> ComposeResult:
         # Header isn't wide enough for 3 digits + AM/PM, figure that out
@@ -56,7 +60,9 @@ class SSMainApp(App):
             with ScrollableContainer(id="settings"):
                 # Launcher settings.
                 yield SettingsPage()
-
+            with ScrollableContainer(id="setup"):
+                # Set up dependencies, ISO.
+                yield SetupPage()
 
         yield Footer()
 
@@ -75,19 +81,7 @@ class SSMainApp(App):
 
         # Switch subtitle to whatever button in content switcher was pressed
         # Possibly here, init whatever else needs to happen when these are open? Or find some way of doing that.
-        match event.button.id:
-            case "home":
-                self.sub_title = "Home"
-            case "packages":
-                self.sub_title = "Package Manager"
-            case "game-data":
-                self.sub_title = "Game Data"
-            case "riders-network":
-                self.sub_title = "Riders Network"
-            case "settings":
-                self.sub_title = "Settings"
-            case _:
-                pass
+        self.sub_title = event.button.id.title()
 
         # async def on_key(self) -> None:
     #     await self.mount(Welcome())

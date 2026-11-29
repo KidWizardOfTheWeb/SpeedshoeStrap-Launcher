@@ -1,7 +1,16 @@
+import platform
 import subprocess
 import sys
 import time
 import os
+import requests
+from pathlib import Path
+
+from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_INSTALL_CMD, DOTNET_URLS
+
+# For mac and linux, this helps explain that they need to manually install it for their system.
+class CannotInstallDotNet(Exception):
+    pass
 
 def check_if_file_exists(path_to_check, success_txt="", error_txt="", ignore_error=None):
     try:
@@ -37,31 +46,97 @@ def validate_and_update_files(hash_file, hash_path, file_string):
 
 # This should check for .NET 9 in the future. Currently .NET 7.
 def dotnet_checker():
-    ans = subprocess.Popen(["dotnet", "--list-sdks"], stderr=sys.stderr, stdout=sys.stdout)
-    output, error = ans.communicate()  # Makes subprocess a blocking call
-    cmd_line_output = str(output)
+    # Run this command in cmd if not detected from dotnet list sdks
+    ans = subprocess.run(DOTNET_INSTALL_CHECK, capture_output=True, text=True)
+
+    # List of SDKs
+    sdk_list = ans.stdout.splitlines()
+
+    # Clean list here.
+    # We only need the first digit from the versions, so we return those here.
+    # SDK Version
+    # sdk_list = [version[0].split(" [")[0] for version in sdk_list]
+
+    # list runtimes version
+    version_list = [version.split()[1] for version in sdk_list]
+
+    # Get major versions, ensure we have 9
+    major_version_list = [version.split(".")[0] for version in version_list]
+
     if ans.returncode == 0:
         # If this runs, we have a runtime. Check it here.
-        if cmd_line_output.find("Microsoft.NETCore.App 7"):
-            print("\n.NET 7.0 located. Proceeding...")
+        if "9" in major_version_list:
+            return True
         else:
-            print(
-                "\n.NET 7.0 not located. Please go download it here or by googling it: https://dotnet.microsoft.com/en-us/download/dotnet/7.0")
+            return False
     else:
-        print(
-            "Cannot open command line or run this command in particular.\nCheck if you have the proper permissions in this directory, or by running this application as an admin. Closing in 5 seconds...")
-        time.sleep(5)
-        sys.exit()
-    time.sleep(1)
+        return False
+
+def dotnet_installer():
+    # Use requests to get proper runtime EXE, then run it locally.
+    # Find platform machine type & OS.
+    os_ver = platform.system()
+    if platform.machine().endswith('64'):
+        install_ver = "arm" if "arm" in platform.machine().lower() else "64"
+    else:
+        install_ver = "32"
+
+    # Install correct executable
+    # If windows, GET request exe and install so we don't have to dance around admin privileges.
+    # This might occur still but just get it.
+    request_url = DOTNET_URLS[install_ver]
+    if os_ver.lower() == "windows":
+        try:
+            with requests.get(request_url) as net_response:
+                # Ensure status does not fail us.
+                net_response.raise_for_status()
+
+                # Create local path to store using name of url.
+                installer_file_name = request_url.split("/")[-1]
+                path_to_installer = Path(os.getcwd(), "externs", installer_file_name)
+
+                # Write data and run.
+                with open(path_to_installer, "wb") as executable:
+                    executable.write(net_response.content)
+
+                subprocess.run([path_to_installer, "/passive"], capture_output=True, text=True)
+        except Exception as e:
+            print(e)
+    # If Mac or Linux, unfortunately they will have to install it themselves.
+    elif os_ver.lower() == "linux":
+        raise CannotInstallDotNet("Linux detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
+    elif os_ver.lower() == "darwin":
+        raise CannotInstallDotNet("Mac detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
+    else:
+        raise CannotInstallDotNet("Unknown OS. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
     pass
 
 def get_dolphin_directory():
     # This time it's embedded in the launcher, so we don't have to worry about different ones.
-
     pass
 
-def get_vanilla_iso_path():
+def run_dolphin_checksum(file_to_check, target_checksum):
+    # Use path to dolphin, match checksum for game.
+    ans = subprocess.run([DOLPHINTOOL_EXE_PATH, "verify", "-i", file_to_check, "-a", "sha1"], capture_output=True, text=True)
+    if target_checksum in ans.stdout:
+        print("Success! Checksum matches a vanilla copy of Sonic Riders (GameCube, USA).\n")
+        # Return true and a checksum copy.
+        return True, ans.stdout.strip()
+    else:
+        print("Checksum did not match the value of a vanilla copy of Sonic Riders (GameCube, USA).\n")
+        # Return false and a checksum copy.
+        return False, ans.stdout.strip()
+
+    # If checksum is not valid, this could still possibly be a valid file. Continue to check if conversions work.
+    pass
+
+def get_vanilla_iso_path(path_to_check):
     # The path to their vanilla ISO.
+
+    # If not in config, have user select file first.
+    # Run checksum
+    #
+    print()
     pass
 
 def set_vanilla_iso_path():
