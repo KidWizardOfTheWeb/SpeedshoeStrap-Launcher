@@ -83,6 +83,9 @@ class SetupPage(Widget):
     def on_mount(self) -> None:
         # Using config, set up the inputs here with their data.
         config_obj = configparser.ConfigParser()
+
+        # Hide this button until they complete the other steps.
+        self.query_one("#patch-iso-button", Button).visible = False
         pass
 
     @on(Button.Pressed, "#install-net-button")
@@ -155,10 +158,12 @@ class SetupPage(Widget):
             if iso_validity.is_valid:
                 # Success text
                 self.query_one("#patch-iso-button", Button).disabled = False
+                self.query_one("#patch-iso-button", Button).visible = True
                 self.query_one("#iso-status", Label).update("[bold]Status: OK! Press \"Patch ISO\" to patch your game.")
             else:
                 # Text failure, disable patch-iso button until valid.
                 self.query_one("#patch-iso-button", Button).disabled = True
+                self.query_one("#patch-iso-button", Button).visible = False
                 self.query_one("#iso-status", Label).update("[bold]Failure: this file is invalid. Please select another file.")
 
                 # If invalid, attempt to patch NKIT/CISO/RVZ.

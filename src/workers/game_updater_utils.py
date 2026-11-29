@@ -5,8 +5,9 @@ import time
 import os
 import requests
 from pathlib import Path
+import shutil
 
-from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS
+from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
@@ -92,16 +93,24 @@ def dotnet_installer():
                 net_response.raise_for_status()
 
                 # Create local path to store using name of url.
-                installer_file_name = request_url.split("/")[-1]
-                path_to_installer = Path(os.getcwd(), "externs", installer_file_name)
+                path_to_installer = Path(os.getcwd(), TEMP_DIR)
+                os.makedirs(path_to_installer, exist_ok=True)
 
-                # Write data and run.
-                with open(path_to_installer, "wb") as executable:
+                installer_file_name = request_url.split("/")[-1]
+                path_to_exe = Path(path_to_installer, installer_file_name)
+
+                # Write data to exe.
+                with open(path_to_exe, "wb") as executable:
                     executable.write(net_response.content)
 
-                subprocess.run([path_to_installer, "/passive"], capture_output=True, text=True)
+                # Run exe.
+                subprocess.run([path_to_exe, "/passive"], capture_output=True, text=True)
+
+                # Clean up after ourselves here.
+                shutil.rmtree(path_to_installer)
         except Exception as e:
-            print(e)
+            # Sends this exception to GUI to be seen.
+            raise CannotInstallDotNet(e)
     # If Mac or Linux, unfortunately they will have to install it themselves.
     elif os_ver.lower() == "linux":
         raise CannotInstallDotNet("Linux detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")

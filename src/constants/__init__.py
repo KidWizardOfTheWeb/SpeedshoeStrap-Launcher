@@ -36,5 +36,7 @@ else:
     DOTNET_INSTALL_CMD = [".\dotnet-install.ps1", "-Runtime", "windowsdesktop", "-Channel", "9.0"]
     DOTNET_INSTALL_CHECK = ["dotnet", "--list-runtimes"]
 
+# Directory constants
 DOLPHIN_EXE_PATH = Path(DOLPHIN_ROOT_PATH, DOLPHIN_EXE)
 DOLPHINTOOL_EXE_PATH = Path(DOLPHIN_ROOT_PATH, DOLPHIN_TOOL)
+TEMP_DIR = "temp"
