@@ -13,7 +13,7 @@ import configparser
 from modal_screen import WarnModalScreen
 from workers import game_updater
 from workers import game_updater_utils
-from constants import SONIC_RIDERS_SHA1, DOTNET_INSTALL_CHECK, DOTNET_INSTALL_CMD
+from constants import SONIC_RIDERS_SHA1
 
 class ValidISO(Validator):
     def validate(self, value: str) -> ValidationResult:

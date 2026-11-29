@@ -6,7 +6,7 @@ import os
 import requests
 from pathlib import Path
 
-from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_INSTALL_CMD, DOTNET_URLS
+from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
