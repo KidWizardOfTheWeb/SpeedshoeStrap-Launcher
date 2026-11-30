@@ -2,6 +2,7 @@
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, ScrollableContainer
 from textual.widgets import Button, Label, Header, Footer, ContentSwitcher, Checkbox
+from textual.reactive import reactive
 
 # Our imports
 from packages_page import Packages
@@ -25,6 +26,7 @@ CONTENT_SWITCH_BUTTONS = [
 ]
 
 class SSMainApp(App):
+    path_to_selected_iso = reactive(0)
     CSS_PATH = "frontend/tcss/content_switcher.tcss"
 
     def compose(self) -> ComposeResult:

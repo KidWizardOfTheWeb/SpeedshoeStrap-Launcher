@@ -62,3 +62,10 @@ DOLPHIN_EXE_PATH = Path(DOLPHIN_ROOT_PATH, DOLPHIN_EXE)
 
 # Messages & signaling.
 ISO_INVALID_MESSAGE = "Not a valid ISO!"
+
+# Server URLs
+SERVER_ENDPOINT = "https://lilggamegenius.net/srte-testing/"
+RELEASE_BUILD_PATH = "release_build_path.txt"
+ASSETS_FILE = "Assets.zip"
+PATCH_VER_FILE = "patchver.txt"
+PATCH_NOTES_FILE = "patchnotes.txt"

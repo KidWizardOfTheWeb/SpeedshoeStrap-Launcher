@@ -1,3 +1,5 @@
+import asyncio
+
 from textual import on, work
 from textual.app import ComposeResult
 from textual.containers import ScrollableContainer
@@ -81,12 +83,19 @@ class SetupPage(Widget):
         config_obj = configparser.ConfigParser()
         pass
 
+    @on(Input.Changed, "#iso-path-input-check")
+    def update_reactive_path_in_memory(self) -> None:
+        if self.query_one("#iso-path-input-check", Input).is_valid:
+            self.app.path_to_selected_iso = Path(self.query_one("#iso-path-input-check", Input).value)
+        pass
+
     @on(Button.Pressed, "#install-net-button")
     @work
     async def check_net_install(self) -> None:
         # Unlock ISO select when this has been approved.
         net_install_OK = False
         self.notify(f"Checking for NET 9 being installed...")
+        await asyncio.sleep(0.2)
 
         # TEST FORCE INSTALL.
         # try:
@@ -107,6 +116,7 @@ class SetupPage(Widget):
             net_install_OK = True
 
             # Notify.
+            self.app.clear_notifications()
             self.notify(f"NET 9 detected! Select an ISO file next.")
         else:
             self.notify(f"Status: Failure. Installing NET 9.0 for you...")

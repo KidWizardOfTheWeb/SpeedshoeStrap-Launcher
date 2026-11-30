@@ -1,10 +1,13 @@
 # Our TE update script, redone.
 # from game_updater_utils import dotnet_checker, get_dolphin_directory, get_vanilla_iso_path, convert_iso_from_format
-from textual.widgets import Input
+import io
+import shutil
+import zipfile
+
 from .game_updater_utils import *
 
-# This does work, problem is pycharm does not read it as valid for some reason. Probably a pathing issue
-from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, SEWER_TOOL_EXE
+# This does work, problem is pycharm does not read it as valid for some reason. Probably a pathing issue.
+from constants import SEWER_TOOL_EXE, SEWER_TOOL_DIR, SERVER_ENDPOINT, RELEASE_BUILD_PATH, ASSETS_FILE, PATCH_VER_FILE, PATCH_NOTES_FILE
 
 import requests
 from requests_futures.sessions import FuturesSession
@@ -15,21 +18,18 @@ def get_requirements(app):
     # Retrieve this first before doing anything else.
     # Get ISO absolute path from config file:
     try:
-        if not app.query_one("#iso-path-input-check", Input).is_valid:
+        if not os.path.isfile(app.path_to_selected_iso):
             raise Exception("Invalid path.")
     except Exception as e:
         # If no path found, direct the user to where they should set a path.
-        print(e)
-        pass
+        raise Exception(e)
 
     # Check for dotnet for patcher reqs
     try:
         dotnet_checker()
     except Exception as e:
         # If the right dotnet build wasn't found, cancel this process. It should be installed by now.
-        print(e)
-        # Restart the process after for a clean subprocess.
-        pass
+        raise Exception(e)
     pass
 
 # 3. Connect to server.
@@ -38,17 +38,50 @@ def server_test(session):
     # If not available, use backup servers as needed.
 
     # Start a session.
-    vers_resp = session.get("https://lilggamegenius.net/srte-testing/patchver.txt")
+    # First, get the current patch path from the text file.
+    # This text file gets the Linux path to the latest public patch
+    # Add functionality to get dev_build_path.txt in the future.
+    try:
+        release_build_resp = session.get(SERVER_ENDPOINT + RELEASE_BUILD_PATH)
+    except Exception as e:
+        raise Exception(e)
+
+    # Use this path for the rest of the URLs.
+    release_build_path = release_build_resp.result().text.strip()
+
+    vers_resp = session.get(SERVER_ENDPOINT + release_build_path + PATCH_VER_FILE)
     assert vers_resp.result().status_code == 200, vers_resp.result().status_code
 
-    return vers_resp.result().text
+    return release_build_path, vers_resp.result().text.strip()
 
 # 4. Retrieve content.
-def retrieve_assets(session):
+def retrieve_assets(session, release_path):
     # Get assets ZIP (better than individual files) and unzip.
-    #
 
-    pass
+    # Create future
+    assets_future = session.get(SERVER_ENDPOINT + release_path + ASSETS_FILE)
+
+    # Block for result.
+    assets_resp = assets_future.result()
+
+    # Assert for return success.
+    assert assets_resp.status_code == 200, assets_resp.status_code
+
+    # # Path to root in sewer tool dir, which will unzip to Assets folder.
+    # path_to_assets = Path(SEWER_TOOL_DIR)
+    #
+    # # Write and unzip at the same time.
+    # with zipfile.ZipFile(io.BytesIO(assets_resp.content)) as zf:
+    #     zf.extractall(path_to_assets)
+    return assets_resp
+
+# 4a. Unzip what was just retrieved.
+def unzip_assets(assets_resp):
+    path_to_assets = Path(SEWER_TOOL_DIR)
+
+    # Write and unzip at the same time.
+    with zipfile.ZipFile(io.BytesIO(assets_resp.content)) as zf:
+        zf.extractall(path_to_assets)
 
 # 5. Patch ISO.
 def patch_iso(output_path):
@@ -58,7 +91,6 @@ def patch_iso(output_path):
         ans = subprocess.run(
             [SEWER_TOOL_EXE, "PatchGame", "--rom", output_path], text=True)
         if ans:
-
             print("\nGame is fully done patching!!")
         else:
             print("Something went wrong when patching to TE. Please ensure you have write permissions "
@@ -70,15 +102,17 @@ def patch_iso(output_path):
         print(f"Command failed with return code {e.returncode}")
         print("Ensure that you have Sewer56.Patcher.Riders.Cli.exe included with your Dolphin build. Closing now."
               "ERROR LEVEL: Unlikely.")
-        print("Closing program in 5 seconds")
-        time.sleep(5)
-        sys.exit()
     pass
 
 # 6. Any extra processes post-update should be done here.
 def cleanup():
-    # Set config newly created ISO to the default ISO used after this is done.
     # Delete asset files once finished.
+    path_to_assets = Path(SEWER_TOOL_DIR, "Assets")
+    shutil.rmtree(path_to_assets)
+
+    # For nkits
+    path_to_processed = Path(SEWER_TOOL_DIR, "Processed")
+    shutil.rmtree(path_to_processed)
     pass
 
 # Launch all processes from here.

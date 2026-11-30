@@ -4,16 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Added NKIT, RVZ converters (CISO WIP)">
-      <change afterPath="$PROJECT_DIR$/src/install_page.py" afterDir="false" />
+    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/constants/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/home_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/home_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/install_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/install_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main_window.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/settings_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/settings_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/setup_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/workers/game_updater.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/workers/game_updater_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater_utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,7 +54,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.game_updater.executor": "Debug",
-    "Python.main_window.executor": "Run",
+    "Python.main_window.executor": "Debug",
     "Python.modal_screen.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -213,7 +210,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795997965622</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root">
+      <option name="closed" value="true" />
+      <created>1796014481027</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796014481027</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -235,65 +240,51 @@
     <MESSAGE value="Temp folder generation for dotnet install cleans up after itself" />
     <MESSAGE value="Removed dolphin-tool checksum dependency" />
     <MESSAGE value="Added NKIT, RVZ converters (CISO WIP)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added NKIT, RVZ converters (CISO WIP)" />
+    <MESSAGE value="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>97</line>
+          <line>99</line>
           <option name="timeStamp" value="23" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>91</line>
+          <line>93</line>
           <option name="timeStamp" value="26" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>84</line>
+          <line>86</line>
           <option name="timeStamp" value="27" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>112</line>
+          <line>114</line>
           <option name="timeStamp" value="28" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/workers/game_updater_utils.py</url>
-          <line>110</line>
+          <line>109</line>
           <option name="timeStamp" value="43" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
-          <line>98</line>
-          <option name="timeStamp" value="44" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
-          <line>96</line>
-          <option name="timeStamp" value="45" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/workers/game_updater_utils.py</url>
-          <line>243</line>
-          <option name="timeStamp" value="53" />
+          <url>file://$PROJECT_DIR$/src/main_window.py</url>
+          <line>93</line>
+          <option name="timeStamp" value="102" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/workers/game_updater.py</url>
-          <line>49</line>
-          <option name="timeStamp" value="67" />
+          <line>93</line>
+          <option name="timeStamp" value="106" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
-          <line>138</line>
-          <option name="timeStamp" value="71" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
-          <line>137</line>
-          <option name="timeStamp" value="72" />
+          <url>file://$PROJECT_DIR$/src/install_page.py</url>
+          <line>112</line>
+          <option name="timeStamp" value="108" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
