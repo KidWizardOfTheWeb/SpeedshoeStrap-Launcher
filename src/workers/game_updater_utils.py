@@ -1,6 +1,5 @@
 import platform
 import subprocess
-import sys
 import time
 import os
 import requests
@@ -8,7 +7,7 @@ from pathlib import Path
 import shutil
 import hashlib
 
-from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE
+from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
@@ -169,7 +168,7 @@ def set_vanilla_iso_path():
 def nkit_conversion_proc(path_to_iso, output_path):
     # Sewer tool NKIT patching
     try:
-        ans = subprocess.check_output(
+        ans = subprocess.run(
             [SEWER_TOOL_EXE, "ConvertNKit", "--src", path_to_iso, "--tgt", output_path], text=True)
         # This will return as "\n".
         if ans:
@@ -195,7 +194,7 @@ def rvz_conversion_proc(path_to_iso, output_path):
     # dolphin-tool.exe
     try:
         # Run the DolphinTool command to patch RVZs to ISOs here
-        ans = subprocess.check_output(
+        ans = subprocess.run(
             [DOLPHINTOOL_EXE_PATH, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
         print(ans)
         if ans == "":
@@ -217,6 +216,23 @@ def rvz_conversion_proc(path_to_iso, output_path):
 def ciso_conversion_proc(path_to_iso, output_path):
     # null tool
     # TODO: Bat file has a few steps, either convert them to run in python or run it and handle inputs/outputs before and after script run.
+
+    # Perform WIT conversion
+    try:
+        ans = subprocess.run(
+            [WIT_EXE_PATH, "COPY", path_to_iso, "--iso", "--dest", output_path, "--psel", "ALL", "--section", "--long", "--progress"], text=True)
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        return None
+
+    # Fix NKit step
+    try:
+        ans = subprocess.run(
+            [NKIT_RECOVER_EXE_PATH, output_path], text=True)
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        return None
+
     return output_path
     pass
 

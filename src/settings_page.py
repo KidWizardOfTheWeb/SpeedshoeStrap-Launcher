@@ -1,3 +1,5 @@
+# THIS FILE DEPRECATED FOR SETUP_PAGE.PY
+
 from textual import on, work
 from textual.app import ComposeResult
 from textual.containers import ScrollableContainer
@@ -110,17 +112,17 @@ class SettingsPage(Widget):
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         match event.button.id:
-            case "patch-iso-button":
-                # First, validate if this is even properly checked to patch.
-                iso_existence = self.query_one("#iso-path-input-check", Input).validate(self.query_one("#iso-path-input-check", Input).value)
-                if iso_existence.is_valid:
-                    game_updater.update_proc_handler(self.app)
-                else:
-                    # Cannot patch! Attempt to patch other formats instead and replace original reference.
-                    # Add NKIT/RVZ/CISO support from sewertool, dolphintool, nulltool.
-                    # Retry this process and replace original path with newly generated ISO.
-                    pass
-                pass
+            # case "patch-iso-button":
+            #     # First, validate if this is even properly checked to patch.
+            #     iso_existence = self.query_one("#iso-path-input-check", Input).validate(self.query_one("#iso-path-input-check", Input).value)
+            #     if iso_existence.is_valid:
+            #         game_updater.update_proc_handler(self.app)
+            #     else:
+            #         # Cannot patch! Attempt to patch other formats instead and replace original reference.
+            #         # Add NKIT/RVZ/CISO support from sewertool, dolphintool, nulltool.
+            #         # Retry this process and replace original path with newly generated ISO.
+            #         pass
+            #     pass
             case _:
                 pass
 

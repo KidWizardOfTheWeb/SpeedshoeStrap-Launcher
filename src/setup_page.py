@@ -6,12 +6,8 @@ from textual.widget import Widget
 from textual.widgets import Label, Input, Button, Rule, ContentSwitcher
 from textual_fspicker import FileOpen, Filters
 from pathlib import Path
-# import tkinter as tk
-# from tkinter import filedialog
 import configparser
 
-from modal_screen import WarnModalScreen
-from workers import game_updater
 from workers import game_updater_utils
 from constants import SONIC_RIDERS_SHA1, ISO_INVALID_MESSAGE
 
@@ -72,7 +68,6 @@ class SetupPage(Widget):
                          id="select-iso-button",
                          disabled=True,
                          tooltip="Cannot use until NET 9.0 install button is pressed.")
-            yield Button("Patch ISO", id="patch-iso-button", disabled=True)
             yield Rule() # Separator
 
         # Dolphin path is implicit since it's bound with the app now so, get that right. No input.
@@ -84,9 +79,6 @@ class SetupPage(Widget):
     def on_mount(self) -> None:
         # Using config, set up the inputs here with their data.
         config_obj = configparser.ConfigParser()
-
-        # Hide this button until they complete the other steps.
-        self.query_one("#patch-iso-button", Button).visible = False
         pass
 
     @on(Button.Pressed, "#install-net-button")
@@ -94,6 +86,8 @@ class SetupPage(Widget):
     async def check_net_install(self) -> None:
         # Unlock ISO select when this has been approved.
         net_install_OK = False
+        self.notify(f"Checking for NET 9 being installed...")
+
         # TEST FORCE INSTALL.
         # try:
         #     game_updater_utils.dotnet_installer()
@@ -108,10 +102,14 @@ class SetupPage(Widget):
         if game_updater_utils.dotnet_checker():
             self.query_one("#net-status", Label).update(
                 "[bold]Status: OK!")
-            # Lock off button possibly?
+            # Lock off button to prevent re-install or checks.
             self.query_one("#install-net-button", Button).disabled = True
             net_install_OK = True
+
+            # Notify.
+            self.notify(f"NET 9 detected! Select an ISO file next.")
         else:
+            self.notify(f"Status: Failure. Installing NET 9.0 for you...")
             self.query_one("#net-status", Label).update(
                 "[bold]Status: Failure. Installing NET 9.0 for you...")
             # Install NET 9.0 for them. Possibly restart to get the program into the path.
@@ -122,6 +120,7 @@ class SetupPage(Widget):
                 self.query_one("#net-status", Label).update(
                     f"[bold]Status: {e}")
                 self.query_one("#install-net-button", Button).disabled = True
+                self.notify(f"Status: {e}")
                 print(e)
 
         if net_install_OK:
@@ -132,15 +131,14 @@ class SetupPage(Widget):
     @work
     async def update_patch_iso_buttons(self, iso_is_valid) -> None:
         if iso_is_valid:
-            self.query_one("#patch-iso-button", Button).disabled = False
-            self.query_one("#patch-iso-button", Button).visible = True
-            self.query_one("#iso-status", Label).update("[bold]Status: OK! Press \"Patch ISO\" to patch your game.")
+            self.app.query_one("#top-bar", ContentSwitcher).children[6].disabled = False
+            self.query_one("#iso-status", Label).update("[bold]Status: OK! Go to the Install tab to download and install patcher files.")
+            self.notify(f"[bold]Status: OK! Go to the Install tab to download and install patcher files.")
         else:
-            self.query_one("#patch-iso-button", Button).disabled = True
-            self.query_one("#patch-iso-button", Button).visible = False
             # Else, validity check entirely fails.
             self.query_one("#iso-status", Label).update(
                 "[bold]Failure: this file is invalid. Please select a valid NTSC Sonic Riders (GameCube) copy.")
+            self.notify(f"[bold]Failure: this file is invalid. Please select a valid NTSC Sonic Riders (GameCube) copy.")
         pass
 
     @on(Button.Pressed, "#select-iso-button")
@@ -179,8 +177,6 @@ class SetupPage(Widget):
 
                 # Error handling for if this never gets converted.
                 if new_iso_path is None:
-                    self.query_one("#patch-iso-button", Button).disabled = True
-                    self.query_one("#patch-iso-button", Button).visible = False
                     self.query_one("#iso-status", Label).update("[bold]Failure: This file could not be converted for some reason.")
                     return
 
@@ -195,17 +191,17 @@ class SetupPage(Widget):
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         match event.button.id:
-            case "patch-iso-button":
-                # First, validate if this is even properly checked to patch.
-                iso_existence = self.query_one("#iso-path-input-check", Input).is_valid
-                if iso_existence:
-                    game_updater.update_proc_handler(self.app)
-                else:
-                    # Cannot patch! Attempt to patch other formats instead and replace original reference.
-                    # Add NKIT/RVZ/CISO support from sewertool, dolphintool, nulltool.
-                    # Retry this process and replace original path with newly generated ISO.
-                    pass
-                pass
+            # case "patch-iso-button":
+            #     # First, validate if this is even properly checked to patch.
+            #     iso_existence = self.query_one("#iso-path-input-check", Input).is_valid
+            #     if iso_existence:
+            #         game_updater.update_proc_handler(self.app)
+            #     else:
+            #         # Cannot patch! Attempt to patch other formats instead and replace original reference.
+            #         # Add NKIT/RVZ/CISO support from sewertool, dolphintool, nulltool.
+            #         # Retry this process and replace original path with newly generated ISO.
+            #         pass
+            #     pass
             case _:
                 pass
 

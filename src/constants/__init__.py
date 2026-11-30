@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from sys import platform
+import sys
 
 # SHA1 checksums
 SONIC_RIDERS_SHA1 = "ce0cecf57034bef8bab7d6f588ce92c85a849613"
@@ -39,8 +40,10 @@ else:
     DOTNET_INSTALL_CHECK = ["dotnet", "--list-runtimes"]
 
 # Directory constants
-TEMP_DIR = Path(os.getcwd(), "temp") # Working, can be created or destroyed at any point
-EXTERNALS_DIR = Path(os.getcwd(), "externals") # Contains our tools for ISO handling, mostly. Other tools may go here.
+PY_REL_PATH = Path(sys.argv[0]).parent.resolve() # Gets location of main script as a root.
+
+TEMP_DIR = Path(PY_REL_PATH, "temp") # Working, can be created or destroyed at any point
+EXTERNALS_DIR = Path(PY_REL_PATH, "externals") # Contains our tools for ISO handling, mostly. Other tools may go here.
 
 # RVZ tool
 DOLPHINTOOL_EXE_PATH = Path(EXTERNALS_DIR, DOLPHIN_TOOL)

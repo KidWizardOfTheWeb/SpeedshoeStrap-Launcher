@@ -1,11 +1,7 @@
 # This is our main frontend window. Things branch from here.
-
-from datetime import datetime
-
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, VerticalScroll, ScrollableContainer
-from textual.widgets import Digits, Welcome, Button, Collapsible, Label, Header, Footer, ContentSwitcher, DataTable, Markdown
-from textual import events
+from textual.containers import Horizontal, ScrollableContainer
+from textual.widgets import Button, Label, Header, Footer, ContentSwitcher, Checkbox
 
 # Our imports
 from packages_page import Packages
@@ -13,6 +9,7 @@ from home_page import HomePage
 from gamedata_page import GameData
 from settings_page import SettingsPage
 from setup_page import SetupPage
+from install_page import InstallPage
 
 # Add buttons here.
 # (subtitle, id)
@@ -39,7 +36,7 @@ class SSMainApp(App):
             for label, ID in CONTENT_SWITCH_BUTTONS:
                 yield Button(label, id=ID)
 
-        with ContentSwitcher(initial="home"):
+        with ContentSwitcher(initial="home", id="top-bar"):
             with ScrollableContainer(id="home"):
                 # Home page.
                 # Display... something.
@@ -63,9 +60,10 @@ class SSMainApp(App):
             with ScrollableContainer(id="setup"):
                 # Set up dependencies, ISO.
                 yield SetupPage()
-            with ScrollableContainer(id="install"):
+            with ScrollableContainer(id="install") as install_container:
                 # Install log page that does installation.
-                yield SetupPage()
+                install_container.disabled = True
+                yield InstallPage()
 
         yield Footer()
 
@@ -76,6 +74,24 @@ class SSMainApp(App):
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         try:
+            # Hack to check for install page being enabled or disabled.
+            # THIS SHOULD ONLY BE ENABLED IF SETUP IS COMPLETED, ADD CHECKS FOR THAT.
+            if event.button.id == "install" and self.query_one(ContentSwitcher).children[6].is_disabled:
+                self.notify(message="Please finish all requirements on the Setup tab first!", title="ERROR")
+                return
+
+            # FORCE THE "I AGREE" CHECKBOX TO BE CHECKED. Users MUST read. No exceptions.
+            checkbox_state = self.query_one("#i-agree-txt", Checkbox).value
+
+            # If box is not checked, or if it is checked and they try to go back, don't.
+            if not checkbox_state:
+                self.notify(message="Please check the box to show you have read the terms and conditions!", title="ERROR")
+                return
+
+            if event.button.id == "home" and checkbox_state:
+                return
+
+            # Set current content to the event button's ID.
             self.query_one(ContentSwitcher).current = event.button.id
         except Exception as e:
             # If another module uses on_button_pressed, it will enter here. So don't let it.
