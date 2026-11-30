@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import hashlib
 
-from constants import SONIC_RIDERS_SHA1, DOLPHIN_EXE, DOLPHIN_TOOL, DOLPHIN_EXE_PATH, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR
+from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
@@ -94,7 +94,7 @@ def dotnet_installer():
                 net_response.raise_for_status()
 
                 # Create local path to store using name of url.
-                path_to_installer = Path(os.getcwd(), TEMP_DIR)
+                path_to_installer = TEMP_DIR
                 os.makedirs(path_to_installer, exist_ok=True)
 
                 installer_file_name = request_url.split("/")[-1]
@@ -166,19 +166,89 @@ def set_vanilla_iso_path():
     # Set a new path in the user's config to the vanilla ISO.
     pass
 
-def convert_iso_from_format(path_to_iso):
+def nkit_conversion_proc(path_to_iso, output_path):
+    # Sewer tool NKIT patching
+    try:
+        ans = subprocess.check_output(
+            [SEWER_TOOL_EXE, "ConvertNKit", "--src", path_to_iso, "--tgt", output_path], text=True)
+        # This will return as "\n".
+        if ans:
+            return output_path
+            print("\nNKIT ISO converted to ISO. Running checksums now...")
+        else:
+            return None
+            print("Something went wrong when converting the NKIT ISO to ISO. Please ensure you have write permissions "
+                  "in this directory in order to allow patching to process,"
+                  " or move the entire dolphin build folder to another directory.\n"
+                  "Recommended actions: Move dolphin build folder to documents or downloads.\n"
+                  "Do NOT move to the root or program files folders.")
+
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        return None
+        print("Ensure that you have Sewer56.Patcher.Riders.Cli.exe.\n"
+              "ERROR LEVEL: Unlikely.")
+        time.sleep(5)
+    pass
+
+def rvz_conversion_proc(path_to_iso, output_path):
+    # dolphin-tool.exe
+    try:
+        # Run the DolphinTool command to patch RVZs to ISOs here
+        ans = subprocess.check_output(
+            [DOLPHINTOOL_EXE_PATH, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
+        print(ans)
+        if ans == "":
+            return output_path
+            print("RVZ converted to ISO. Running checksums now...")
+        else:
+            return None
+            print("Something went wrong when converting the RVZ to ISO. Please ensure you have write permissions "
+                  "in this directory in order to allow patching to process,"
+                  " or move the entire dolphin build folder to another directory.\n"
+                  "Recommended actions: Move dolphin build folder to documents or downloads.\n"
+                  "Do NOT move to the root or program files folders.")
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        return None
+        print("Ensure that you have DolphinTool.exe included with your Dolphin build. Closing now.\n"
+              "ERROR LEVEL: Unlikely.")
+
+def ciso_conversion_proc(path_to_iso, output_path):
+    # null tool
+    # TODO: Bat file has a few steps, either convert them to run in python or run it and handle inputs/outputs before and after script run.
+    return output_path
+    pass
+
+def convert_iso_from_format(path_to_iso, format_type):
     # Check the file type header instead of what the user named it.
     # A user has a high chance of renaming it just to "correct" the type, so we cover for that here.
+    new_iso_path = None
+    output_temp_folder = TEMP_DIR
 
-    format_type = None
+    # Generate temp. We'll clean this folder later on from here.
+    # CISO instead stores it in a different folder before running its BAT file.
+    if format_type != ".ciso":
+        os.makedirs(TEMP_DIR, exist_ok=True)
 
-    # If RVZ, convert with dolphintool.exe
+    # Generate temp folder
+    output_path = Path(output_temp_folder, path_to_iso.stem).with_suffix(".iso")
+    # Output path should be in temp folder of some sort locally.
+    # If RVZ, convert with dolphintool.exe. Have user select a dolphin build to do this.
     # If NKIT, use sewer converter.
     # If CISO, use null converter.
     # If ISO, confirm this is vanilla first.
     match format_type:
-
+        case ".nkit.iso":
+            # Sewer tool.
+            new_iso_path = nkit_conversion_proc(path_to_iso, output_path)
+        case ".ciso":
+            # Null tool.
+            new_iso_path = ciso_conversion_proc(path_to_iso, output_path)
+        case ".rvz":
+            new_iso_path = rvz_conversion_proc(path_to_iso, output_path)
+            # Dolphin tool.
         case _:
             pass
 
-    pass
+    return new_iso_path

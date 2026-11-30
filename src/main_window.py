@@ -63,6 +63,9 @@ class SSMainApp(App):
             with ScrollableContainer(id="setup"):
                 # Set up dependencies, ISO.
                 yield SetupPage()
+            with ScrollableContainer(id="install"):
+                # Install log page that does installation.
+                yield SetupPage()
 
         yield Footer()
 

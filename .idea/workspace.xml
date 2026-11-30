@@ -4,27 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/SpeedshoeStrap.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.venv/Scripts/python.exe" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.venv/Scripts/python3.dll" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.venv/Scripts/python314.dll" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.venv/Scripts/pythonw.exe" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.venv/pyvenv.cfg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/gamedata_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/home_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/main_window.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/packages_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/settings_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/frontend/tcss/content_switcher.tcss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/workers/SRN_player_utils.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/workers/config_utils.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/workers/game_updater.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/workers/game_updater_utils.py" afterDir="false" />
+    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Removed dolphin-tool checksum dependency">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.venv/Scripts/python.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.venv/Scripts/python3.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.venv/Scripts/python314.dll" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.venv/Scripts/pythonw.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.venv/pyvenv.cfg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main_window.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/setup_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/workers/game_updater_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater_utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +31,21 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;KidWizardOfTheWeb&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/KidWizardOfTheWeb/SpeedshoeStrap-Launcher&quot;,
+    &quot;accountId&quot;: &quot;e41e1bc1-57c2-49b6-9fd4-47d33d5490b1&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -49,27 +54,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.main_window.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.game_updater.executor": "Debug",
+    "Python.main_window.executor": "Debug",
+    "Python.modal_screen.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/smasi/Documents/SpeedshoeStrap/src"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
-      &quot;TEXT&quot;
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "TEXT"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src\constants" />
+      <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src\workers" />
+      <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src" />
       <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src\frontend" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.main_window">
     <configuration name="main_window" type="PythonConfigurationType" factoryName="Python">
       <module name="SpeedshoeStrap" />
       <option name="ENV_FILES" value="" />
@@ -81,11 +96,11 @@
       </envs>
       <option name="SDK_HOME" value="" />
       <option name="SDK_NAME" value="Python 3.14 (SpeedshoeStrap)" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\smasi\Documents\SpeedshoeStrap\src" />
+      <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/frontend/main_window.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/main_window.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="true" />
@@ -94,6 +109,39 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="modal_screen" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="SpeedshoeStrap" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="TEXTUAL" value="devtools" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.14 (SpeedshoeStrap)" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/modal_screen.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Python.main_window" />
+      <item itemvalue="Python.modal_screen" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.modal_screen" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -110,6 +158,55 @@
       <option name="presentableId" value="Default" />
       <updated>1783615047831</updated>
     </task>
+    <task id="LOCAL-00001" summary="First commit, features WIP">
+      <option name="closed" value="true" />
+      <created>1783993951302</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1783993951302</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Add requirements.txt">
+      <option name="closed" value="true" />
+      <created>1784434847894</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1784434847894</updated>
+    </task>
+    <task id="LOCAL-00003" summary="SRTE 3.0 patcher WIP #1&#10;Net 9 check, ISO select finished">
+      <option name="closed" value="true" />
+      <created>1795923137212</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795923137212</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Fixed some unused imports for dotnet workers">
+      <option name="closed" value="true" />
+      <created>1795923286553</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795923286553</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Temp folder generation for dotnet install cleans up after itself">
+      <option name="closed" value="true" />
+      <created>1795925018553</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795925018553</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Removed dolphin-tool checksum dependency">
+      <option name="closed" value="true" />
+      <created>1795926018811</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795926018811</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,18 +220,62 @@
       </map>
     </option>
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="First commit, features WIP" />
+    <MESSAGE value="Add requirements.txt" />
+    <MESSAGE value="SRTE 3.0 patcher WIP #1&#10;Net 9 check, ISO select finished" />
+    <MESSAGE value="Fixed some unused imports for dotnet workers" />
+    <MESSAGE value="Temp folder generation for dotnet install cleans up after itself" />
+    <MESSAGE value="Removed dolphin-tool checksum dependency" />
+    <option name="LAST_COMMIT_MESSAGE" value="Removed dolphin-tool checksum dependency" />
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/frontend/main_window.py</url>
-          <line>69</line>
-          <option name="timeStamp" value="1" />
+          <url>file://$PROJECT_DIR$/src/settings_page.py</url>
+          <line>97</line>
+          <option name="timeStamp" value="23" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/frontend/main_window.py</url>
-          <line>57</line>
-          <option name="timeStamp" value="2" />
+          <url>file://$PROJECT_DIR$/src/settings_page.py</url>
+          <line>91</line>
+          <option name="timeStamp" value="26" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/settings_page.py</url>
+          <line>84</line>
+          <option name="timeStamp" value="27" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/settings_page.py</url>
+          <line>112</line>
+          <option name="timeStamp" value="28" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/workers/game_updater_utils.py</url>
+          <line>110</line>
+          <option name="timeStamp" value="43" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
+          <line>100</line>
+          <option name="timeStamp" value="44" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/setup_page.py</url>
+          <line>98</line>
+          <option name="timeStamp" value="45" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/workers/game_updater_utils.py</url>
+          <line>225</line>
+          <option name="timeStamp" value="53" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/workers/game_updater_utils.py</url>
+          <line>171</line>
+          <option name="timeStamp" value="55" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

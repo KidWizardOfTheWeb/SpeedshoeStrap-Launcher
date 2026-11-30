@@ -13,7 +13,7 @@ import configparser
 from modal_screen import WarnModalScreen
 from workers import game_updater
 from workers import game_updater_utils
-from constants import SONIC_RIDERS_SHA1
+from constants import SONIC_RIDERS_SHA1, ISO_INVALID_MESSAGE
 
 class ValidISO(Validator):
     def validate(self, value: str) -> ValidationResult:
@@ -38,9 +38,9 @@ class ValidISO(Validator):
             # With nkit or just renamed ISOs, they could trip the "iso" check so we get really specific with these checks being individual.
             # This should hopefully solve the renamed ISOs check, hopefully.
             if is_nkit or is_ciso or is_rvz:
-                return self.failure(f"Possible convertible file type: {Path(value).suffix}")
+                return self.failure(f"{"".join(path_obj.suffixes)}")
             else:
-                return self.failure("Not a valid ISO!")
+                return self.failure(ISO_INVALID_MESSAGE)
 
 class SetupPage(Widget):
     # TODO: Give this class some CSS to look better.
@@ -59,7 +59,8 @@ class SetupPage(Widget):
             yield Rule()  # Separator
 
             yield Label("[underline][bold]Sonic Riders ISO file[/][/]", markup=True)
-            yield Label("[italic]The path to a NTSC Sonic Riders ISO (GameCube).\n[/]", markup=True)
+            yield Label("[italic]The path to a Vanilla NTSC Sonic Riders ISO (GameCube).\n"
+                        "NKIT/CISO/RVZ will be automatically converted (takes a short time to convert on selection).[/]", markup=True)
             yield Input(placeholder="Absolute file path to ISO goes here.",
                         validators=ValidISO(),
                         id="iso-path-input-check",
@@ -128,6 +129,20 @@ class SetupPage(Widget):
             self.query_one("#select-iso-button", Button).tooltip = None
         pass
 
+    @work
+    async def update_patch_iso_buttons(self, iso_is_valid) -> None:
+        if iso_is_valid:
+            self.query_one("#patch-iso-button", Button).disabled = False
+            self.query_one("#patch-iso-button", Button).visible = True
+            self.query_one("#iso-status", Label).update("[bold]Status: OK! Press \"Patch ISO\" to patch your game.")
+        else:
+            self.query_one("#patch-iso-button", Button).disabled = True
+            self.query_one("#patch-iso-button", Button).visible = False
+            # Else, validity check entirely fails.
+            self.query_one("#iso-status", Label).update(
+                "[bold]Failure: this file is invalid. Please select a valid NTSC Sonic Riders (GameCube) copy.")
+        pass
+
     @on(Button.Pressed, "#select-iso-button")
     @work
     async def select_iso(self) -> None:
@@ -156,26 +171,34 @@ class SetupPage(Widget):
 
             # Return success or fail based on file validation results.
             if iso_validity.is_valid:
-                # Success text
-                self.query_one("#patch-iso-button", Button).disabled = False
-                self.query_one("#patch-iso-button", Button).visible = True
-                self.query_one("#iso-status", Label).update("[bold]Status: OK! Press \"Patch ISO\" to patch your game.")
-            else:
-                # Text failure, disable patch-iso button until valid.
-                self.query_one("#patch-iso-button", Button).disabled = True
-                self.query_one("#patch-iso-button", Button).visible = False
-                self.query_one("#iso-status", Label).update("[bold]Failure: this file is invalid. Please select another file.")
+                self.update_patch_iso_buttons(True)
+            elif ISO_INVALID_MESSAGE not in iso_validity.failure_descriptions:
+                # If not a completely invalid ISO, attempt to patch NKIT/CISO/RVZ.
+                # Use correct tool.
+                new_iso_path = game_updater_utils.convert_iso_from_format(iso_path_to_use, iso_validity.failure_descriptions[0])
 
-                # If invalid, attempt to patch NKIT/CISO/RVZ.
+                # Error handling for if this never gets converted.
+                if new_iso_path is None:
+                    self.query_one("#patch-iso-button", Button).disabled = True
+                    self.query_one("#patch-iso-button", Button).visible = False
+                    self.query_one("#iso-status", Label).update("[bold]Failure: This file could not be converted for some reason.")
+                    return
+
+                # Once ISO created, try to validate again.
+                self.query_one("#iso-path-input-check", Input).value = str(new_iso_path)
+                iso_validity = self.query_one("#iso-path-input-check", Input).is_valid
+
+                self.update_patch_iso_buttons(iso_validity)
+            else:
+                self.update_patch_iso_buttons(False)
                 pass
-            # self.query_one(Label).update(str(opened))
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         match event.button.id:
             case "patch-iso-button":
                 # First, validate if this is even properly checked to patch.
-                iso_existence = self.query_one("#iso-path-input-check", Input).validate(self.query_one("#iso-path-input-check", Input).value)
-                if iso_existence.is_valid:
+                iso_existence = self.query_one("#iso-path-input-check", Input).is_valid
+                if iso_existence:
                     game_updater.update_proc_handler(self.app)
                 else:
                     # Cannot patch! Attempt to patch other formats instead and replace original reference.
