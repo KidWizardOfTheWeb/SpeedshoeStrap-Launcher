@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Notifs clear more often, server down handling, better post-cleaning">
+    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Removed unused imports on settings_page">
       <change afterPath="$PROJECT_DIR$/_internal/frontend/tcss/content_switcher.tcss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/settings_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/settings_page.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -232,7 +230,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796074993184</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Removed unused imports on settings_page">
+      <option name="closed" value="true" />
+      <created>1796082468527</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796082468527</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -257,29 +263,30 @@
     <MESSAGE value="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root" />
     <MESSAGE value="Update process finished" />
     <MESSAGE value="Notifs clear more often, server down handling, better post-cleaning" />
-    <option name="LAST_COMMIT_MESSAGE" value="Notifs clear more often, server down handling, better post-cleaning" />
+    <MESSAGE value="Removed unused imports on settings_page" />
+    <option name="LAST_COMMIT_MESSAGE" value="Removed unused imports on settings_page" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>98</line>
+          <line>97</line>
           <option name="timeStamp" value="23" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>92</line>
+          <line>91</line>
           <option name="timeStamp" value="26" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>85</line>
+          <line>84</line>
           <option name="timeStamp" value="27" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>113</line>
+          <line>112</line>
           <option name="timeStamp" value="28" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
