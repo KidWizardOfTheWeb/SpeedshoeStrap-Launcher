@@ -5,15 +5,13 @@ from textual.app import ComposeResult
 from textual.containers import ScrollableContainer
 from textual.validation import Validator, ValidationResult
 from textual.widget import Widget
-from textual.widgets import Label, Input, Button, Rule, ContentSwitcher
+from textual.widgets import Label, Input, Button, Rule
 from textual_fspicker import FileOpen, Filters
 from pathlib import Path
 # import tkinter as tk
 # from tkinter import filedialog
 import configparser
 
-from modal_screen import WarnModalScreen
-from workers import game_updater
 from workers import game_updater_utils
 from constants import SONIC_RIDERS_SHA1
 

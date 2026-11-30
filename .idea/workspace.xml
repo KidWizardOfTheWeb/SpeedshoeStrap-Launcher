@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Update process finished">
+    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Notifs clear more often, server down handling, better post-cleaning">
+      <change afterPath="$PROJECT_DIR$/_internal/frontend/tcss/content_switcher.tcss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/install_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/install_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main_window.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/setup_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/workers/game_updater.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/workers/game_updater_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater_utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/settings_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/settings_page.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,7 +58,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/smasi/Documents/SpeedshoeStrap/src"
+    "last_opened_file_path": "C:/Users/smasi/Documents/SpeedshoeStrap/_internal"
   },
   "keyToStringList": {
     "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
@@ -72,6 +68,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\_internal" />
       <recent name="C:\Users\smasi\Documents\SpeedshoeStrap\src" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -227,7 +224,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796069830728</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Notifs clear more often, server down handling, better post-cleaning">
+      <option name="closed" value="true" />
+      <created>1796074993184</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796074993184</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -251,29 +256,30 @@
     <MESSAGE value="Added NKIT, RVZ converters (CISO WIP)" />
     <MESSAGE value="Update process added, gets info from server, new guardrails for program added&#10;temp and externs folder MUST be in src for now, as when it becomes an exe, this will be treated as the root" />
     <MESSAGE value="Update process finished" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update process finished" />
+    <MESSAGE value="Notifs clear more often, server down handling, better post-cleaning" />
+    <option name="LAST_COMMIT_MESSAGE" value="Notifs clear more often, server down handling, better post-cleaning" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>99</line>
+          <line>98</line>
           <option name="timeStamp" value="23" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>93</line>
+          <line>92</line>
           <option name="timeStamp" value="26" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>86</line>
+          <line>85</line>
           <option name="timeStamp" value="27" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/settings_page.py</url>
-          <line>114</line>
+          <line>113</line>
           <option name="timeStamp" value="28" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
