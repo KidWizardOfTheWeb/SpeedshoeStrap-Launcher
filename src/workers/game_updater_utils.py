@@ -197,6 +197,7 @@ def rvz_conversion_proc(path_to_iso, output_path):
         ans = subprocess.run(
             [DOLPHINTOOL_EXE_PATH, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
         print(ans)
+        return output_path
         if ans == "":
             return output_path
             print("RVZ converted to ISO. Running checksums now...")

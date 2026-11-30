@@ -99,7 +99,7 @@ class InstallPage(Widget):
             log.write_line(f"Patcher files unzipped! Now patching vanilla Sonic Riders to the latest Tournament Edition build...")
             await asyncio.sleep(0.2)
             path_to_iso = Path(self.app.path_to_selected_iso)
-            game_updater.patch_iso(path_to_iso)
+            output_iso_path = game_updater.patch_iso(path_to_iso)
         except Exception as e:
             log.write_line(f"{e}")
             await asyncio.sleep(0.2)
@@ -108,7 +108,7 @@ class InstallPage(Widget):
 
         # Cleanup any leftover patch files to save space, if requested.
         try:
-            log.write_line(f"Game is patched!!\nThe ISO is located in: {1}\nCleaning up and deleting Asset files to clear space...")
+            log.write_line(f"Game is patched!!\nThe ISO is located in: {output_iso_path}\nCleaning up and deleting Asset files to clear space...")
             await asyncio.sleep(0.2)
             game_updater.cleanup()
         except Exception as e:

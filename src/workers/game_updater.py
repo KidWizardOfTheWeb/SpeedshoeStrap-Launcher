@@ -7,7 +7,7 @@ import zipfile
 from .game_updater_utils import *
 
 # This does work, problem is pycharm does not read it as valid for some reason. Probably a pathing issue.
-from constants import SEWER_TOOL_EXE, SEWER_TOOL_DIR, SERVER_ENDPOINT, RELEASE_BUILD_PATH, ASSETS_FILE, PATCH_VER_FILE, PATCH_NOTES_FILE
+from constants import SEWER_TOOL_EXE, SEWER_TOOL_DIR, SERVER_ENDPOINT, RELEASE_BUILD_PATH, ASSETS_FILE, PATCH_VER_FILE, PATCH_NOTES_FILE, ISO_OUTPUT_NAME, OUTPUT_DIR, TEMP_DIR
 
 import requests
 from requests_futures.sessions import FuturesSession
@@ -42,12 +42,21 @@ def server_test(session):
     # This text file gets the Linux path to the latest public patch
     # Add functionality to get dev_build_path.txt in the future.
     try:
-        release_build_resp = session.get(SERVER_ENDPOINT + RELEASE_BUILD_PATH)
+        release_build_future = session.get(SERVER_ENDPOINT + RELEASE_BUILD_PATH)
+        release_build_resp = release_build_future.result()
+        assert release_build_resp.status_code == 200, release_build_resp.status_code
+
+        # The result can be HTML if the files does NOT exist. Check this.
+        if "<!doctype html>" in release_build_resp.text.lower():
+            raise AssertionError("EXCEPTION: No current version found, or the server is down. "
+                                 "Contact @kid.chameleon in the Sonic Riders Competitive discord server immediately.")
+    except AssertionError as e:
+        raise AssertionError(e)
     except Exception as e:
         raise Exception(e)
 
     # Use this path for the rest of the URLs.
-    release_build_path = release_build_resp.result().text.strip()
+    release_build_path = release_build_resp.text.strip()
 
     vers_resp = session.get(SERVER_ENDPOINT + release_build_path + PATCH_VER_FILE)
     assert vers_resp.result().status_code == 200, vers_resp.result().status_code
@@ -90,14 +99,34 @@ def patch_iso(output_path):
         # Run the Sewer56Patcher CLI command to patch ROMs to TE here
         ans = subprocess.run(
             [SEWER_TOOL_EXE, "PatchGame", "--rom", output_path], text=True)
+
+        # Locate the output file, move it from temp to output.
         if ans:
-            print("\nGame is fully done patching!!")
-        else:
-            print("Something went wrong when patching to TE. Please ensure you have write permissions "
-                  "in this directory, or move the entire dolphin build folder to another directory. You also might not have installed dotnet 7 runtime.\n"
-                  "Recommended actions: Move dolphin build folder to documents or downloads, or download and install dotnet 7 runtime.\n"
-                  "Do NOT move to the root or program files folders."
-                  "ERROR LEVEL: Extremely unlikely.")
+            # Path of where output would be
+            new_iso_file = Path(output_path.parent.resolve(), ISO_OUTPUT_NAME)
+
+            # Handles all ISOs generated in temp so we can delete them later to save space.
+            if "temp" in output_path.parts:
+                # Move to "output" folder.
+                # If folder exists, delete the contents, then remake the folder.
+                if os.path.isdir(OUTPUT_DIR):
+                    shutil.rmtree(OUTPUT_DIR)
+                os.makedirs(OUTPUT_DIR, exist_ok=True)
+                shutil.move(new_iso_file, OUTPUT_DIR)
+                return Path(OUTPUT_DIR, ISO_OUTPUT_NAME)
+            else:
+                # Base case to return the output instead.
+                return new_iso_file
+        elif not ans:
+            raise Exception("Sewer patcher failed to run. Please check with our discord server for more.")
+        # if ans:
+        #     print("\nGame is fully done patching!!")
+        # else:
+        #     print("Something went wrong when patching to TE. Please ensure you have write permissions "
+        #           "in this directory, or move the entire dolphin build folder to another directory. You also might not have installed dotnet 7 runtime.\n"
+        #           "Recommended actions: Move dolphin build folder to documents or downloads, or download and install dotnet 7 runtime.\n"
+        #           "Do NOT move to the root or program files folders."
+        #           "ERROR LEVEL: Extremely unlikely.")
     except subprocess.CalledProcessError as e:
         print(f"Command failed with return code {e.returncode}")
         print("Ensure that you have Sewer56.Patcher.Riders.Cli.exe included with your Dolphin build. Closing now."
@@ -112,7 +141,11 @@ def cleanup():
 
     # For nkits
     path_to_processed = Path(SEWER_TOOL_DIR, "Processed")
-    shutil.rmtree(path_to_processed)
+    if path_to_processed.is_dir():
+        shutil.rmtree(path_to_processed)
+
+    # Temp folder clearing
+    shutil.rmtree(TEMP_DIR)
     pass
 
 # Launch all processes from here.

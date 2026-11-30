@@ -154,6 +154,7 @@ class SetupPage(Widget):
     @on(Button.Pressed, "#select-iso-button")
     @work
     async def select_iso(self) -> None:
+        self.app.clear_notifications()
         # Open file picker, user selects file.
         if iso_path_to_use := await self.app.push_screen_wait(
                 FileOpen(

@@ -7,9 +7,12 @@ import sys
 SONIC_RIDERS_SHA1 = "ce0cecf57034bef8bab7d6f588ce92c85a849613"
 SONIC_RIDERS_ZG_SHA1 = ""
 
-# Paths for SSS to use.
+# ISO name
+ISO_OUTPUT_NAME = "Sonic Riders TE.iso"
+
+# Paths for Speedshoe Strap to use.
 # TODO: Change these to not be hardcoded
-DOLPHIN_ROOT_PATH = Path("C:/Users/smasi/Downloads/RidersDolphin3Windows/x64")
+DOLPHIN_ROOT_PATH = Path()
 
 DOTNET_URLS = {
     "64": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.23/windowsdesktop-runtime-9.0.23-win-x64.exe",
@@ -44,6 +47,7 @@ PY_REL_PATH = Path(sys.argv[0]).parent.resolve() # Gets location of main script 
 
 TEMP_DIR = Path(PY_REL_PATH, "temp") # Working, can be created or destroyed at any point
 EXTERNALS_DIR = Path(PY_REL_PATH, "externals") # Contains our tools for ISO handling, mostly. Other tools may go here.
+OUTPUT_DIR = Path(PY_REL_PATH, "output") # Moves ISO to this location from temp
 
 # RVZ tool
 DOLPHINTOOL_EXE_PATH = Path(EXTERNALS_DIR, DOLPHIN_TOOL)

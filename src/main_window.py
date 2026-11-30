@@ -78,9 +78,12 @@ class SSMainApp(App):
         try:
             # Hack to check for install page being enabled or disabled.
             # THIS SHOULD ONLY BE ENABLED IF SETUP IS COMPLETED, ADD CHECKS FOR THAT.
-            if event.button.id == "install" and self.query_one(ContentSwitcher).children[6].is_disabled:
-                self.notify(message="Please finish all requirements on the Setup tab first!", title="ERROR")
-                return
+            if event.button.id == "install":
+                if self.query_one(ContentSwitcher).children[6].is_disabled:
+                    self.notify(message="Please finish all requirements on the Setup tab first!", title="ERROR")
+                    return
+                else:
+                    self.app.clear_notifications()
 
             # FORCE THE "I AGREE" CHECKBOX TO BE CHECKED. Users MUST read. No exceptions.
             checkbox_state = self.query_one("#i-agree-txt", Checkbox).value
