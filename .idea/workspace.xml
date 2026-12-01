@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="Removed unused imports on settings_page">
-      <change afterPath="$PROJECT_DIR$/_internal/frontend/tcss/content_switcher.tcss" afterDir="false" />
+    <list default="true" id="10a00293-d3d4-42c5-8a0e-70f523e9d668" name="Changes" comment="spec file for pyinstaller added">
+      <change beforePath="$PROJECT_DIR$/SRTEPatcherv3.spec" beforeDir="false" afterPath="$PROJECT_DIR$/SRTEPatcherv3.spec" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/home_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/home_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/setup_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/workers/game_updater.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/workers/game_updater.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -238,7 +242,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796082468527</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="spec file for pyinstaller added">
+      <option name="closed" value="true" />
+      <created>1796083084754</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796083084754</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -264,7 +276,8 @@
     <MESSAGE value="Update process finished" />
     <MESSAGE value="Notifs clear more often, server down handling, better post-cleaning" />
     <MESSAGE value="Removed unused imports on settings_page" />
-    <option name="LAST_COMMIT_MESSAGE" value="Removed unused imports on settings_page" />
+    <MESSAGE value="spec file for pyinstaller added" />
+    <option name="LAST_COMMIT_MESSAGE" value="spec file for pyinstaller added" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

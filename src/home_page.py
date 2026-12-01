@@ -14,7 +14,6 @@ HOME_PAGE_MESSAGE = ("This updater is an online, GUI-based updater for Sonic Rid
                      "to a new, Sonic Riders: Tournament Edition ISO.\n\n"
                      "3. If you are stuck, having issues, or are unsure what to do, please join the Sonic Riders Competitive discord server at: https://discord.gg/sonicriders.\n"
                      " Visit the #tech-support channel there and make sure to post screenshots or videos of the issue to make it easier.\n\n"
-                     "4. We will NEVER ask you to pay to play our mod. This project is a purely non-profit fan modification.\n\n"
                      "If you understand the terms and conditions above, please check the box below,\n"
                      "then click the \"Setup\" tab at the top of the screen to start.\n")
 

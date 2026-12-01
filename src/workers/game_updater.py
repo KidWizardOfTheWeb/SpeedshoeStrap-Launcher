@@ -106,17 +106,17 @@ def patch_iso(output_path):
             new_iso_file = Path(output_path.parent.resolve(), ISO_OUTPUT_NAME)
 
             # Handles all ISOs generated in temp so we can delete them later to save space.
-            if "temp" in output_path.parts:
-                # Move to "output" folder.
-                # If folder exists, delete the contents, then remake the folder.
-                if os.path.isdir(OUTPUT_DIR):
-                    shutil.rmtree(OUTPUT_DIR)
-                os.makedirs(OUTPUT_DIR, exist_ok=True)
-                shutil.move(new_iso_file, OUTPUT_DIR)
-                return Path(OUTPUT_DIR, ISO_OUTPUT_NAME)
-            else:
-                # Base case to return the output instead.
-                return new_iso_file
+            # if "temp" in output_path.parts:
+            # Move to "output" folder.
+            # If folder exists, delete the contents, then remake the folder.
+            if os.path.isdir(OUTPUT_DIR):
+                shutil.rmtree(OUTPUT_DIR)
+            os.makedirs(OUTPUT_DIR, exist_ok=True)
+            shutil.move(new_iso_file, OUTPUT_DIR)
+            return Path(OUTPUT_DIR, ISO_OUTPUT_NAME)
+            # else:
+            #     # Base case to return the output instead.
+            #     return new_iso_file
         elif not ans:
             raise Exception("Sewer patcher failed to run. Please check with our discord server for more.")
         # if ans:
@@ -145,7 +145,8 @@ def cleanup():
         shutil.rmtree(path_to_processed)
 
     # Temp folder clearing
-    shutil.rmtree(TEMP_DIR)
+    if TEMP_DIR.is_dir():
+        shutil.rmtree(TEMP_DIR)
     pass
 
 # Launch all processes from here.

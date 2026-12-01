@@ -158,7 +158,7 @@ class SetupPage(Widget):
         # Open file picker, user selects file.
         if iso_path_to_use := await self.app.push_screen_wait(
                 FileOpen(
-                    location="C:/Users/smasi/Downloads/RidersDolphin3Windows/x64/Games/Place Vanilla Riders ISO here", # TODO: REPLACE WITH ROOT.
+                    location=".",
                     default_file="Sonic Riders (USA) (En,Ja,Fr,De,Es,It).iso",
                     must_exist=True,
                     filters=Filters(
