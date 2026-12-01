@@ -184,6 +184,13 @@ class SetupPage(Widget):
             elif ISO_INVALID_MESSAGE not in iso_validity.failure_descriptions:
                 # If not a completely invalid ISO, attempt to patch NKIT/CISO/RVZ.
                 # Use correct tool.
+
+                # TEMPORARY: If CISO, direct users to CISO tool in externals instead.
+                if iso_validity.failure_descriptions[0] == ".ciso":
+                    self.query_one("#iso-status", Label).update(
+                        "[bold]CISOs are currently not automatically convertible. "
+                        "Use GC_CISO_Converter_Win in the externals folder to create an ISO, then use that ISO for this step.")
+                    return
                 new_iso_path = game_updater_utils.convert_iso_from_format(iso_path_to_use, iso_validity.failure_descriptions[0])
 
                 # Error handling for if this never gets converted.

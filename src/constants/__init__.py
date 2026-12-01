@@ -60,6 +60,7 @@ SEWER_TOOL_EXE = Path(SEWER_TOOL_DIR, "Sewer56.Patcher.Riders.Cli.exe")
 NULL_TOOL_DIR = Path(EXTERNALS_DIR, "GC_CISO_Converter_Win")
 WIT_EXE_PATH = Path(NULL_TOOL_DIR, "wit-tools", "wit.exe")
 NKIT_RECOVER_EXE_PATH = Path(NULL_TOOL_DIR, "NKit", "RecoverToISO.exe")
+NKIT_PROCESSED_PATH = Path(NULL_TOOL_DIR, "NKit", "Processed", "GameCube", "Sonic Riders (USA) (En,Ja,Fr,De,Es,It).iso")
 
 # Unused.
 DOLPHIN_EXE_PATH = Path(DOLPHIN_ROOT_PATH, DOLPHIN_EXE)

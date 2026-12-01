@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import hashlib
 
-from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH
+from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH, NKIT_PROCESSED_PATH
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
@@ -245,8 +245,7 @@ def convert_iso_from_format(path_to_iso, format_type):
 
     # Generate temp. We'll clean this folder later on from here.
     # CISO instead stores it in a different folder before running its BAT file.
-    if format_type != ".ciso":
-        os.makedirs(TEMP_DIR, exist_ok=True)
+    os.makedirs(TEMP_DIR, exist_ok=True)
 
     # Generate temp folder
     output_path = Path(output_temp_folder, path_to_iso.stem).with_suffix(".iso")
@@ -259,9 +258,9 @@ def convert_iso_from_format(path_to_iso, format_type):
         case ".nkit.iso":
             # Sewer tool.
             new_iso_path = nkit_conversion_proc(path_to_iso, output_path)
-        case ".ciso":
+        # case ".ciso":
             # Null tool.
-            new_iso_path = ciso_conversion_proc(path_to_iso, output_path)
+            # new_iso_path = ciso_conversion_proc(path_to_iso, output_path)
         case ".rvz":
             new_iso_path = rvz_conversion_proc(path_to_iso, output_path)
             # Dolphin tool.
