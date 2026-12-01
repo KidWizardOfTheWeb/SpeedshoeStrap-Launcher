@@ -20,6 +20,8 @@ DOTNET_URLS = {
     "arm": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.23/windowsdesktop-runtime-9.0.23-win-arm64.exe"
 }
 
+DOTNET_SH_URL = "https://dot.net/v1/dotnet-install.sh"
+
 if platform == "win32": #Windows
     DOLPHIN_EXE = "dolphin.exe"
     DOLPHIN_TOOL = "DolphinTool.exe"
@@ -27,15 +29,19 @@ if platform == "win32": #Windows
     DOTNET_INSTALL_CHECK = ["dotnet", "--list-runtimes"] # This should be the same for all OSes.
 
 elif platform == "darwin": #MacOS
+    home_dir = os.path.expanduser("~")
+    DOTNET_PATH = home_dir + "/.dotnet/dotnet"
     DOLPHIN_EXE = "Dolphin.app/Contents/MacOS/Dolphin"
     DOLPHIN_TOOL = "dolphin-tool"
-    # DOTNET_INSTALL_CMD = [".\dotnet-install.ps1", "-Runtime", "windowsdesktop", "-Channel", "9.0"]
-    DOTNET_INSTALL_CHECK = ["dotnet", "--list-runtimes"] # This should be the same for all OSes.
+    DOTNET_INSTALL_CMD = ["./temp/dotnet-install.sh", "--channel", "9.0"]
+    DOTNET_INSTALL_CHECK = [DOTNET_PATH, "--list-sdks"] # This should be the same for all OSes.
 elif platform == "linux": #Linux
+    home_dir = os.path.expanduser("~")
+    DOTNET_PATH = home_dir + "/.dotnet/dotnet"
     DOLPHIN_EXE = "org.DolphinEmu.dolphin-emu"
     DOLPHIN_TOOL = "--command=dolphin-tool"
-    # DOTNET_INSTALL_CMD = [".\dotnet-install.ps1", "-Runtime", "windowsdesktop", "-Channel", "9.0"]
-    DOTNET_INSTALL_CHECK = ["dotnet", "--list-runtimes"] # This should be the same for all OSes.
+    DOTNET_INSTALL_CMD = ["./temp/dotnet-install.sh", "--channel", "9.0"]
+    DOTNET_INSTALL_CHECK = [DOTNET_PATH, "--list-sdks"] # This should be the same for all OSes.
 else:
     DOLPHIN_EXE = "dolphin.exe"
     DOLPHIN_TOOL = "dolphintool.exe"
@@ -54,7 +60,10 @@ DOLPHINTOOL_EXE_PATH = Path(EXTERNALS_DIR, DOLPHIN_TOOL)
 
 # Patching/NKit tool
 SEWER_TOOL_DIR = Path(EXTERNALS_DIR, "Sewer56.Patcher.Riders.Cli")
-SEWER_TOOL_EXE = Path(SEWER_TOOL_DIR, "Sewer56.Patcher.Riders.Cli.exe")
+if platform == "win32":
+    SEWER_TOOL_EXE = Path(SEWER_TOOL_DIR, "Sewer56.Patcher.Riders.Cli.exe")
+else:
+    SEWER_TOOL_EXE = Path(SEWER_TOOL_DIR, "Sewer56.Patcher.Riders.Cli.dll")
 
 # CISO tool
 NULL_TOOL_DIR = Path(EXTERNALS_DIR, "GC_CISO_Converter_Win")

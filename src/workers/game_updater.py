@@ -2,6 +2,8 @@
 # from game_updater_utils import dotnet_checker, get_dolphin_directory, get_vanilla_iso_path, convert_iso_from_format
 import io
 import shutil
+import os
+import stat
 import zipfile
 
 from .game_updater_utils import *
@@ -96,8 +98,21 @@ def unzip_assets(assets_resp):
 def patch_iso(output_path):
     # Use sewer's patcher and subproc patching.
     try:
-        # Run the Sewer56Patcher CLI command to patch ROMs to TE here
-        ans = subprocess.run(
+
+        if platform.system().lower() != "windows":
+            home_dir = os.path.expanduser("~")
+            file_path = home_dir + "/.dotnet/dotnet"
+            # Get current file permissions
+            current_permissions = os.stat(SEWER_TOOL_EXE).st_mode
+
+            # Add execute permissions for user, group, and others
+            os.chmod(SEWER_TOOL_EXE, current_permissions | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+            ans = subprocess.run(
+                [file_path, SEWER_TOOL_EXE, "PatchGame", "--rom", output_path], text=True)
+        else:
+            # Run the Sewer56Patcher CLI command to patch ROMs to TE here
+            ans = subprocess.run(
             [SEWER_TOOL_EXE, "PatchGame", "--rom", output_path], text=True)
 
         # Locate the output file, move it from temp to output.

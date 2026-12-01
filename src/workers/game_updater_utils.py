@@ -2,12 +2,15 @@ import platform
 import subprocess
 import time
 import os
+import stat
 import requests
 from pathlib import Path
 import shutil
 import hashlib
 
-from constants import SONIC_RIDERS_SHA1, DOLPHINTOOL_EXE_PATH, DOTNET_INSTALL_CHECK, DOTNET_URLS, TEMP_DIR, SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH, NKIT_PROCESSED_PATH
+from constants import SONIC_RIDERS_SHA1, TEMP_DIR, DOTNET_INSTALL_CHECK, DOTNET_URLS, DOTNET_SH_URL, DOTNET_INSTALL_CMD, \
+    SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH, NKIT_PROCESSED_PATH, DOLPHINTOOL_EXE_PATH
+
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
 class CannotInstallDotNet(Exception):
@@ -44,32 +47,44 @@ def validate_and_update_files(hash_file, hash_path, file_string):
         print("")
     pass
 
-
 # This should check for .NET 9 in the future. Currently .NET 7.
-def dotnet_checker():
+def dotnet_checker(is_home=False):
     # Run this command in cmd if not detected from dotnet list sdks
-    ans = subprocess.run(DOTNET_INSTALL_CHECK, capture_output=True, text=True)
+    if is_home:
+        home_dir = os.path.expanduser("~")
+        file_path = home_dir + "/.dotnet/dotnet"
+        ans = subprocess.run([file_path, "--list-sdks"], capture_output=True, text=True)
+    else:
+        ans = subprocess.run(DOTNET_INSTALL_CHECK, capture_output=True, text=True)
 
     # List of SDKs
     sdk_list = ans.stdout.splitlines()
 
     # Clean list here.
     # We only need the first digit from the versions, so we return those here.
-    # SDK Version
-    # sdk_list = [version[0].split(" [")[0] for version in sdk_list]
+    if platform.system().lower() == "windows":
+        # list runtimes version
+        version_list = [version.split()[1] for version in sdk_list]
 
-    # list runtimes version
-    version_list = [version.split()[1] for version in sdk_list]
-
-    # Get major versions, ensure we have 9
-    major_version_list = [version.split(".")[0] for version in version_list]
+        # Get major versions, ensure we have 9
+        major_version_list = [version.split(".")[0] for version in version_list]
+    else:
+        # SDK Version (calling it major version list for simplicity's sake.)
+        major_version_list = [version[0].split(" [")[0] for version in sdk_list]
 
     if ans.returncode == 0:
         # If this runs, we have a runtime. Check it here.
         if "9" in major_version_list:
+            if is_home:
+                # Create alias for home dotnet.
+                subprocess.run(["alias", f"dotnet={file_path}"])
             return True
         else:
-            return False
+            # Check $HOME/.dotnet on non-windows machines. Break if already checking $HOME/.dotnet
+            if platform.system().lower() != "windows" and not is_home:
+                return False
+            else:
+                return False
     else:
         return False
 
@@ -85,9 +100,9 @@ def dotnet_installer():
     # Install correct executable
     # If windows, GET request exe and install so we don't have to dance around admin privileges.
     # This might occur still but just get it.
-    request_url = DOTNET_URLS[install_ver]
     if os_ver.lower() == "windows":
         try:
+            request_url = DOTNET_URLS[install_ver]
             with requests.get(request_url) as net_response:
                 # Ensure status does not fail us.
                 net_response.raise_for_status()
@@ -115,7 +130,32 @@ def dotnet_installer():
     elif os_ver.lower() == "linux":
         raise CannotInstallDotNet("Linux detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
     elif os_ver.lower() == "darwin":
-        raise CannotInstallDotNet("Mac detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
+        with requests.get(DOTNET_SH_URL) as net_response:
+            # Ensure status does not fail us.
+            net_response.raise_for_status()
+
+            # Create local path to store using name of url.
+            os.makedirs(TEMP_DIR, exist_ok=True)
+            path_to_installer = TEMP_DIR
+            os.makedirs(path_to_installer, exist_ok=True)
+
+            path_to_sh = Path(path_to_installer, 'dotnet-install_sh')
+
+            # Write data to exe.
+            with open(path_to_sh, "wb") as executable:
+                executable.write(net_response.content)
+
+            # Get current file permissions
+            current_permissions = os.stat(path_to_sh).st_mode
+
+            # Add execute permissions for user, group, and others
+            os.chmod(path_to_sh, current_permissions | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+            # Run exe.
+            subprocess.run([path_to_sh, "--install-dir", "/usr/local/share/dotnet", "--channel", "9.0"], capture_output=True, text=True)
+
+            # Clean up after ourselves here.
+            shutil.rmtree(path_to_installer)
     else:
         raise CannotInstallDotNet("Unknown OS. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
     pass
@@ -168,8 +208,20 @@ def set_vanilla_iso_path():
 def nkit_conversion_proc(path_to_iso, output_path):
     # Sewer tool NKIT patching
     try:
-        ans = subprocess.run(
-            [SEWER_TOOL_EXE, "ConvertNKit", "--src", path_to_iso, "--tgt", output_path], text=True)
+        if platform.system().lower() != "windows":
+            home_dir = os.path.expanduser("~")
+            file_path = home_dir + "/.dotnet/dotnet"
+            # Get current file permissions
+            current_permissions = os.stat(SEWER_TOOL_EXE).st_mode
+
+            # Add execute permissions for user, group, and others
+            os.chmod(SEWER_TOOL_EXE, current_permissions | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+            ans = subprocess.run(
+                [file_path, SEWER_TOOL_EXE, "ConvertNKit", "--src", path_to_iso, "--tgt", output_path], text=True)
+        else:
+            ans = subprocess.run(
+                [SEWER_TOOL_EXE, "ConvertNKit", "--src", path_to_iso, "--tgt", output_path], text=True)
         # This will return as "\n".
         if ans:
             return output_path
