@@ -124,6 +124,20 @@ class InstallPage(Widget):
         log.write_line(f"Patch process finished in: {connect_diff}")
         await asyncio.sleep(0.2)
 
+        # Patch notes url
+        try:
+            url_path = game_updater.get_patchnotes_url(session, release_path)
+            log.write_line(f"Patch notes can be found at: {url_path}")
+            await asyncio.sleep(0.2)
+        except Exception as e:
+            log.write_line(f"{e}")
+            await asyncio.sleep(0.2)
+            self.notify(f"Exception: {e}")
+            return
+
+        log.write_line(f"You can now close the patcher completely.")
+        await asyncio.sleep(0.2)
+
         # Jump to finishing page.
         # self.app.query_one(ContentSwitcher).current = "home"
 

@@ -7,7 +7,8 @@ import zipfile
 from .game_updater_utils import *
 
 # This does work, problem is pycharm does not read it as valid for some reason. Probably a pathing issue.
-from constants import SEWER_TOOL_EXE, SEWER_TOOL_DIR, SERVER_ENDPOINT, RELEASE_BUILD_PATH, ASSETS_FILE, PATCH_VER_FILE, PATCH_NOTES_FILE, ISO_OUTPUT_NAME, OUTPUT_DIR, TEMP_DIR
+from constants import (SEWER_TOOL_EXE, SEWER_TOOL_DIR, SERVER_ENDPOINT, RELEASE_BUILD_PATH, ASSETS_FILE, PATCH_VER_FILE,
+                       PATCH_NOTES_FILE, ISO_OUTPUT_NAME, OUTPUT_DIR, TEMP_DIR, PATCH_NOTES_URL)
 
 import requests
 from requests_futures.sessions import FuturesSession
@@ -148,6 +149,18 @@ def cleanup():
     if TEMP_DIR.is_dir():
         shutil.rmtree(TEMP_DIR)
     pass
+
+def get_patchnotes_url(session, release_path):
+    # Get patch notes URL.
+    patch_url_future = session.get(SERVER_ENDPOINT + release_path + PATCH_NOTES_URL)
+
+    # Block for result.
+    patch_url_resp = patch_url_future.result()
+
+    # Assert for return success.
+    assert patch_url_resp.status_code == 200, patch_url_resp.status_code
+
+    return patch_url_resp.text.strip()
 
 # Launch all processes from here.
 # Pass in the current app for signalling needs with post message and threading.
