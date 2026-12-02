@@ -33,14 +33,14 @@ elif platform == "darwin": #MacOS
     DOTNET_PATH = home_dir + "/.dotnet/dotnet"
     DOLPHIN_EXE = "Dolphin.app/Contents/MacOS/Dolphin"
     DOLPHIN_TOOL = "dolphin-tool"
-    DOTNET_INSTALL_CMD = ["./temp/dotnet-install.sh", "--channel", "9.0"]
+    DOTNET_INSTALL_CMD = ["dotnet-install.sh", "--channel", "9.0"]
     DOTNET_INSTALL_CHECK = [DOTNET_PATH, "--list-sdks"] # This should be the same for all OSes.
 elif platform == "linux": #Linux
     home_dir = os.path.expanduser("~")
     DOTNET_PATH = home_dir + "/.dotnet/dotnet"
     DOLPHIN_EXE = "org.DolphinEmu.dolphin-emu"
     DOLPHIN_TOOL = "--command=dolphin-tool"
-    DOTNET_INSTALL_CMD = ["./temp/dotnet-install.sh", "--channel", "9.0"]
+    DOTNET_INSTALL_CMD = ["dotnet-install.sh", "--channel", "9.0"]
     DOTNET_INSTALL_CHECK = [DOTNET_PATH, "--list-sdks"] # This should be the same for all OSes.
 else:
     DOLPHIN_EXE = "dolphin.exe"

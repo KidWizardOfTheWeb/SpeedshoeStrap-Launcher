@@ -48,14 +48,12 @@ def validate_and_update_files(hash_file, hash_path, file_string):
     pass
 
 # This should check for .NET 9 in the future. Currently .NET 7.
-def dotnet_checker(is_home=False):
+def dotnet_checker():
     # Run this command in cmd if not detected from dotnet list sdks
-    if is_home:
-        home_dir = os.path.expanduser("~")
-        file_path = home_dir + "/.dotnet/dotnet"
-        ans = subprocess.run([file_path, "--list-sdks"], capture_output=True, text=True)
-    else:
+    try:
         ans = subprocess.run(DOTNET_INSTALL_CHECK, capture_output=True, text=True)
+    except Exception as e:
+        return False
 
     # List of SDKs
     sdk_list = ans.stdout.splitlines()
@@ -75,13 +73,10 @@ def dotnet_checker(is_home=False):
     if ans.returncode == 0:
         # If this runs, we have a runtime. Check it here.
         if "9" in major_version_list:
-            if is_home:
-                # Create alias for home dotnet.
-                subprocess.run(["alias", f"dotnet={file_path}"])
             return True
         else:
             # Check $HOME/.dotnet on non-windows machines. Break if already checking $HOME/.dotnet
-            if platform.system().lower() != "windows" and not is_home:
+            if platform.system().lower() != "windows":
                 return False
             else:
                 return False
@@ -126,10 +121,8 @@ def dotnet_installer():
         except Exception as e:
             # Sends this exception to GUI to be seen.
             raise CannotInstallDotNet(e)
-    # If Mac or Linux, unfortunately they will have to install it themselves.
-    elif os_ver.lower() == "linux":
-        raise CannotInstallDotNet("Linux detected. Please visit https://dotnet.microsoft.com/en-us/download/dotnet/9.0 and manually install .NET Runtime or .NET SDK, then restart the patcher.")
-    elif os_ver.lower() == "darwin":
+    # If Mac or Linux, use the shell script
+    elif os_ver.lower() == "darwin" or os_ver.lower() == "linux":
         with requests.get(DOTNET_SH_URL) as net_response:
             # Ensure status does not fail us.
             net_response.raise_for_status()
@@ -139,7 +132,7 @@ def dotnet_installer():
             path_to_installer = TEMP_DIR
             os.makedirs(path_to_installer, exist_ok=True)
 
-            path_to_sh = Path(path_to_installer, 'dotnet-install_sh')
+            path_to_sh = Path(path_to_installer, 'dotnet-install.sh')
 
             # Write data to exe.
             with open(path_to_sh, "wb") as executable:
@@ -150,9 +143,8 @@ def dotnet_installer():
 
             # Add execute permissions for user, group, and others
             os.chmod(path_to_sh, current_permissions | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-
             # Run exe.
-            subprocess.run([path_to_sh, "--install-dir", "/usr/local/share/dotnet", "--channel", "9.0"], capture_output=True, text=True)
+            subprocess.run([path_to_sh, "--channel", "9.0"], capture_output=True, text=True)
 
             # Clean up after ourselves here.
             shutil.rmtree(path_to_installer)
