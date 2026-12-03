@@ -60,7 +60,7 @@ def dotnet_checker():
 
     # Clean list here.
     # We only need the first digit from the versions, so we return those here.
-    if platform.system().lower() == "windows":
+    if platform.system().lower() == "win32":
         # list runtimes version
         version_list = [version.split()[1] for version in sdk_list]
 
@@ -76,7 +76,7 @@ def dotnet_checker():
             return True
         else:
             # Check $HOME/.dotnet on non-windows machines. Break if already checking $HOME/.dotnet
-            if platform.system().lower() != "windows":
+            if platform.system().lower() != "win32":
                 return False
             else:
                 return False
@@ -95,7 +95,7 @@ def dotnet_installer():
     # Install correct executable
     # If windows, GET request exe and install so we don't have to dance around admin privileges.
     # This might occur still but just get it.
-    if os_ver.lower() == "windows":
+    if os_ver.lower() == "win32":
         try:
             request_url = DOTNET_URLS[install_ver]
             with requests.get(request_url) as net_response:
@@ -200,7 +200,7 @@ def set_vanilla_iso_path():
 def nkit_conversion_proc(path_to_iso, output_path):
     # Sewer tool NKIT patching
     try:
-        if platform.system().lower() != "windows":
+        if platform.system().lower() != "win32":
             home_dir = os.path.expanduser("~")
             file_path = home_dir + "/.dotnet/dotnet"
             # Get current file permissions
