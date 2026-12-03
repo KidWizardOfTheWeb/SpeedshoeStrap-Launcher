@@ -197,6 +197,14 @@ class SetupPage(Widget):
                 if new_iso_path is None:
                     self.query_one("#iso-status", Label).update("[bold]Failure: This file could not be converted for some reason.")
                     return
+                elif new_iso_path == "flatpak":
+                    self.query_one("#iso-status", Label).update(
+                        "[bold]Failure: flatpak is not installed. Please install it using your package manager and try again.")
+                    return
+                elif new_iso_path == "dolphintool":
+                    self.query_one("#iso-status", Label).update(
+                        "[bold]Failure: Dolphin is not installed. Please install either the official Dolphin Emulator or Riders Dolphin Ishiiruka with flatpak, then try again.")
+                    return
 
                 # Once ISO created, try to validate again.
                 self.query_one("#iso-path-input-check", Input).value = str(new_iso_path)

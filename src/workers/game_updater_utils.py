@@ -9,7 +9,7 @@ import shutil
 import hashlib
 
 from constants import SONIC_RIDERS_SHA1, TEMP_DIR, DOTNET_INSTALL_CHECK, DOTNET_URLS, DOTNET_SH_URL, DOTNET_INSTALL_CMD, \
-    SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH, NKIT_PROCESSED_PATH, DOLPHINTOOL_EXE_PATH
+    SEWER_TOOL_EXE, WIT_EXE_PATH, NKIT_RECOVER_EXE_PATH, NKIT_PROCESSED_PATH, DOLPHINTOOL_EXE_PATH, DOLPHIN_TOOL
 
 
 # For mac and linux, this helps explain that they need to manually install it for their system.
@@ -237,9 +237,38 @@ def nkit_conversion_proc(path_to_iso, output_path):
 def rvz_conversion_proc(path_to_iso, output_path):
     # dolphin-tool.exe
     try:
-        # Run the DolphinTool command to patch RVZs to ISOs here
-        ans = subprocess.run(
-            [DOLPHINTOOL_EXE_PATH, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
+
+        # If they're on linux we need to do a series of checks.
+        if platform.system().lower() == "linux":
+
+            # 1. Do they have flatpak installed? (SteamOS and new Manjaro installs have it by default but otherwise no). If not, ask them to install it since it needs sudo.
+            try:
+                subprocess.run(["flatpak", "--version"], text=True)
+            except subprocess.CalledProcessError as e:
+                print(f"Command failed with return code {e.returncode}")
+                return "flatpak"
+            # 2. Do they have official Dolphin or RD Ishiiruka? I will do checks for both. If neither exists, ask them to install it.
+
+            ans = subprocess.run(["flatpak", "list", "--app", "--columns=application"], capture_output=True, text=True)
+            if ans:
+                app_list = ans.stdout.splitlines()
+            else:
+                return "dolphintool"
+
+            if "org.RidersDolphiIshiiruka.dolphin-emu" in app_list:
+                dolphintool_path = "org.RidersDolphiIshiiruka.dolphin-emu"
+            elif "org.DolphinEmu.dolphin-emu" in app_list:
+                dolphintool_path = "org.DolphinEmu.dolphin-emu"
+            else:
+                return "dolphintool"
+
+            # After all of that is complete, we can move to converting the file.
+            ans = subprocess.run(["flatpak", "run", DOLPHIN_TOOL, dolphintool_path, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
+        else:
+            # Run the DolphinTool command to patch RVZs to ISOs here
+            ans = subprocess.run(
+                [DOLPHINTOOL_EXE_PATH, "convert", "-i", path_to_iso, "-o", output_path, "-f", "iso"], text=True)
+
         print(ans)
         return output_path
         if ans == "":
