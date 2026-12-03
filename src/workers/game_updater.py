@@ -99,7 +99,7 @@ def patch_iso(output_path):
     # Use sewer's patcher and subproc patching.
     try:
 
-        if platform.system().lower() != "windows":
+        if platform.system().lower() != "win32":
             home_dir = os.path.expanduser("~")
             file_path = home_dir + "/.dotnet/dotnet"
             # Get current file permissions
